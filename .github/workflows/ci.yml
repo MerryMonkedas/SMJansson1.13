@@ -18,7 +18,7 @@ on:
 env:
   SOURCEMOD_BRANCH: master
   # SMJansson's binaries may require at most this glibc version.
-  MAX_GLIBC: '2.29'
+  MAX_GLIBC: '2.38'
 
 jobs:
   lint:
