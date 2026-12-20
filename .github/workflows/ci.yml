@@ -16,9 +16,9 @@ on:
   workflow_dispatch:
 
 env:
-  SOURCEMOD_BRANCH: master
+  SOURCEMOD_BRANCH: 1.12-dev
   # SMJansson's binaries may require at most this glibc version.
-  MAX_GLIBC: '2.38'
+  MAX_GLIBC: '2.29'
 
 jobs:
   lint:
