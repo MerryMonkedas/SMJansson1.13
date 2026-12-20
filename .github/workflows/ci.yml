@@ -16,14 +16,14 @@ on:
   workflow_dispatch:
 
 env:
-  SOURCEMOD_BRANCH: 1.12-dev
+  SOURCEMOD_BRANCH: 1.13-dev
   # SMJansson's binaries may require at most this glibc version.
   MAX_GLIBC: '2.29'
 
 jobs:
   lint:
     name: Lint (SourcePawn)
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout
@@ -45,7 +45,7 @@ jobs:
       matrix:
         include:
           - os: linux
-            runner: ubuntu-22.04
+            runner: ubuntu-24.04
           - os: windows
             runner: windows-2022
     defaults:
@@ -167,7 +167,7 @@ jobs:
 
   system-jansson:
     name: Build (linux, system jansson)
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Install packages
@@ -213,7 +213,7 @@ jobs:
     name: Release
     if: startsWith(github.ref, 'refs/tags/v')
     needs: build
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
 
