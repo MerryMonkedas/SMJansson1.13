@@ -16,7 +16,8 @@ on:
   workflow_dispatch:
 
 env:
-  SOURCEMOD_BRANCH: 1.12-dev
+  # Pinned to SourceMod 1.13.0.7503 (API v9) to match the live server.
+  SOURCEMOD_BRANCH: '44c3fab3a00603ad4390c9038840f3a08272f364'
   # SMJansson's binaries may require at most this glibc version.
   MAX_GLIBC: '2.38'
 
@@ -143,14 +144,16 @@ jobs:
           echo "Contents of $archive:"
           find stage -type f | sort
 
+      # Disabled: sm-runner only supports up to Extension API v8 (SM 1.12),
+      # which would fail on SM 1.13 (API v9) before Upload archive runs.
       - name: Set up smrunner
-        if: matrix.os == 'linux'
+        if: false
         uses: davenonymous/sm-runner/setup@v0
         with:
           spcomp: true
 
       - name: Run the SourcePawn tests
-        if: matrix.os == 'linux'
+        if: false
         uses: davenonymous/sm-runner/test@v0
         with:
           working-directory: extension
